@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi portafolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="header__nav main-nav">
+        <ul class="main-nav__list main-list">
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#home">INICIO</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#about">SOBRE MÍ</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#skills">COMPETENCIAS</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#feedback">CONTACTO</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="main__home home" id="home">
+        <h1 class="home__title">Mi portafolio</h1>
+        <p class="home__subtitle">PROGRAMACIÓN Y DESARROLLO WEB</p>
+      </section>
+
+      <section class="main__about about" id="about">
+        <h2 class="about__title">Sobre mí</h2>
+        <div class="about__info info-block">
+          <p class="info-block__text">
+            Estoy aprendiendo programación en Kodland. Me gusta crear proyectos
+            pequeños con Python y páginas web con HTML y CSS. En este portafolio
+            comparto ejercicios de práctica mientras sigo aprendiendo.
+          </p>
+          <img
+            class="info-block__img"
+            src="{{ url_for('static', filename='img/developer-stock.jpg') }}"
+            alt="Persona programando en una computadora"
+            width="320"
+            height="420"
+          />
+        </div>
+      </section>
+
+      <section class="main__skills skills" id="skills">
+        <h2 class="skills__title">Competencias</h2>
+        <form action="/" method="POST">
+          <ul class="skills__list skills-list">
+            <li class="skills-list__skill skill">
+              <img class="skill__img" src="{{ url_for('static', filename='img/python.png') }}" alt="Python" width="150" height="150" />
+              <span class="skill__info">Estoy aprendiendo a resolver ejercicios sencillos con Python.</span>
+              <button class="skill__button" type="submit" name="button_python" value="1">VER PROYECTO</button>
+            </li>
+            <li class="skills-list__skill skill">
+              <img class="skill__img" src="{{ url_for('static', filename='img/discord.png') }}" alt="Discord" width="150" height="150" />
+              <span class="skill__info">Conozco funciones básicas de comunicación en Discord.</span>
+              <button class="skill__button" type="submit" name="button_discord" value="1">VER PROYECTO</button>
+            </li>
+            <li class="skills-list__skill skill">
+              <img class="skill__img" src="{{ url_for('static', filename='img/html.png') }}" alt="HTML" width="150" height="150" />
+              <span class="skill__info">Estoy aprendiendo a estructurar páginas web con HTML.</span>
+              <button class="skill__button" type="submit" name="button_html" value="1">VER PROYECTO</button>
+            </li>
+            <li class="skills-list__skill skill">
+              <img class="skill__img" src="{{ url_for('static', filename='img/db.webp') }}" alt="Bases de datos" width="150" height="150" />
+              <span class="skill__info">Estoy aprendiendo conceptos básicos de bases de datos.</span>
+              <button class="skill__button" type="submit" name="button_db" value="1">VER PROYECTO</button>
+            </li>
+          </ul>
+        </form>
+
+        {% if button_python %}
+        <div class="skills__project project">
+          <img class="project__img" src="{{ url_for('static', filename='img/python-project.png') }}" alt="Ejercicio sobre eficiencia energética" width="500" />
+          <h3>Proyecto de Python</h3>
+          <p>Ejercicio de práctica sobre el consumo de energía de una casa.</p>
+        </div>
+        {% endif %}
+
+        {% if button_discord %}
+        <div class="skills__project project">
+          <img class="project__img" src="{{ url_for('static', filename='img/discord.png') }}" alt="Icono de Discord" width="150" />
+          <h3>Actividad de Discord</h3>
+          <p>Práctica de comunicación y colaboración en línea.</p>
+        </div>
+        {% endif %}
+
+        {% if button_html %}
+        <div class="skills__project project">
+          <img class="project__img" src="{{ url_for('static', filename='img/html.png') }}" alt="Icono de HTML" width="150" />
+          <h3>Ejercicio de HTML</h3>
+          <p>Práctica de estructura básica de una página web.</p>
+        </div>
+        {% endif %}
+
+        {% if button_db %}
+        <div class="skills__project project">
+          <img class="project__img" src="{{ url_for('static', filename='img/db.webp') }}" alt="Icono de base de datos" width="150" />
+          <h3>Ejercicio de bases de datos</h3>
+          <p>Práctica de conceptos básicos para organizar datos.</p>
+        </div>
+        {% endif %}
+      </section>
+
+      <section class="main__feedback feedback" id="feedback">
+        <h2 class="feedback__title">Contacto</h2>
+        <form action="/" method="POST" class="feedback__form form">
+          <label for="email">Correo electrónico</label>
+          <input type="email" class="form__input" name="email" id="email" placeholder="Tu correo" required />
+          <label for="comment">Mensaje</label>
+          <textarea name="comment" class="form__input" id="comment" rows="6" required placeholder="Escribe tu mensaje"></textarea>
+          <button class="form__button" type="submit">ENVIAR</button>
+        </form>
+        {% if feedback_message %}
+        <p class="feedback__message">{{ feedback_message }}</p>
+        {% endif %}
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Portafolio de aprendizaje</p>
+      <p>Foto de <a href="https://unsplash.com/photos/person-coding-on-laptop-workspace-UcYBL5V0xWQ">Nubelson Fernandes en Unsplash</a>.</p>
+    </footer>
+  </body>
+</html>
+
